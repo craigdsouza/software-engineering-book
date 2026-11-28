@@ -4692,5 +4692,52 @@
       ],
       "notes": "Continuation of event 161 (Q2 from that session, answered today). Craig stopped after Q2. Q3 asked but not answered: 1 million orders keyed by date-time in a hash table; (a) how to answer 'all orders 1-7 Nov' and the work (full scan, O(n)), (b) why hashing doesn't help (adjacent keys land in unrelated slots, no order), (c) a sorted structure such as a balanced tree/B-tree, giving up O(1) exact lookup for O(log n). Resume with that Q3 plus one more question next session. g161-1 not retested today, still open."
     }
+  },
+  {
+    "id": 163,
+    "schema": 1,
+    "ts": "2026-11-28T18:32:01.000Z",
+    "date": "2026-11-29",
+    "verb": "quiz_answered",
+    "node_id": "computer-science/data-structures/graphs/graph-kinds",
+    "agent": {
+      "name": "claude",
+      "surface": "chat",
+      "skill": "swe-quizmaster"
+    },
+    "payload": {
+      "depth": "intro",
+      "questions": [
+        {
+          "tag": "predict",
+          "question": "A directed graph with 6 vertices has an adjacency matrix that is a perfect mirror image across its diagonal: for every pair X and Y, cell (X, Y) equals cell (Y, X). (a) What does that tell you about the connections? (b) Could you store it as an undirected graph without losing information? Why or why not?",
+          "answer": "(a) Every edge is bidirectional: an edge X to Y always has a reverse edge Y to X. (b) Yes, because undirected edges have no direction, which is the same as the connection going both ways.",
+          "correct": true,
+          "node_id": "computer-science/data-structures/graphs/graph-kinds",
+          "feedback": "Correct. A symmetric matrix means every arrow has its twin, so an undirected graph carries exactly the same information. Refinement: it is still a directed graph whose arrows all come in pairs; that is why it can be stored as undirected."
+        },
+        {
+          "tag": "predict",
+          "question": "A city transit map is a weighted, directed graph where each weight is the fare in rupees for one hop. Most hops cost 10 to 40 rupees, but some platform transfers at the same station are free (0 rupees). It is stored as an adjacency matrix, and a teammate suggests putting 0 in every cell with no direct connection. (a) What goes wrong with that choice on this map? (b) What would you put in the empty cells instead, and why?",
+          "answer": "(a) Said 0 would imply no path exists between stations that are connected indirectly via multiple trains. (b) Said to fill empty cells with a composite weight: the cost of the shortest route between the two stations.",
+          "correct": false,
+          "node_id": "computer-science/data-structures/graphs/graph-kinds",
+          "feedback": "The real problem is a collision: a free transfer is a real edge with weight 0, so if 'no edge' is also 0 the two are indistinguishable (Platform 1 to Platform 2 free walk and Platform 1 to Airport with no direct train would both read 0, and a route-finder would think it can reach the airport directly for free). An adjacency matrix stores only direct hops; an empty cell means 'no single hop', not 'no path', so indirect routes are irrelevant to it. Use infinity (or a null marker) for no edge: no real fare is infinite, and a shortest-path algorithm naturally never picks an infinite-cost edge. Filling cells with shortest-route costs produces a different table, the all-pairs distance table, which is the output of running a shortest-path algorithm, not the graph itself."
+        }
+      ],
+      "gaps": [
+        {
+          "id": "g163-1",
+          "node_id": "computer-science/data-structures/graphs/graph-kinds",
+          "text": "Missed that 0 as the no-edge marker collides with genuine 0-weight edges (free transfers), making 'no edge' and 'free edge' indistinguishable; the fix is infinity or null."
+        },
+        {
+          "id": "g163-2",
+          "node_id": "computer-science/data-structures/graphs/graph-kinds",
+          "text": "Conflated the adjacency matrix (direct hops only) with an all-pairs shortest-path distance table: thought an empty cell implies 'no path' and proposed filling it with shortest-route costs."
+        }
+      ],
+      "notes": "Short two-question session at Craig's request (overdue topic, due 2026-11-06). Q1 symmetric directed matrix: correct. Q2 0 as no-edge marker in a weighted matrix with free edges: missed; explained in chat. No prior open gaps on this topic."
+    }
   }
 ]
