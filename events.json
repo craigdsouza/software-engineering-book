@@ -4739,5 +4739,55 @@
       ],
       "notes": "Short two-question session at Craig's request (overdue topic, due 2026-11-06). Q1 symmetric directed matrix: correct. Q2 0 as no-edge marker in a weighted matrix with free edges: missed; explained in chat. No prior open gaps on this topic."
     }
+  },
+  {
+    "id": 164,
+    "schema": 1,
+    "ts": "2026-11-29T16:46:57.000Z",
+    "date": "2026-11-29",
+    "verb": "quiz_answered",
+    "node_id": "computer-science/data-structures/heaps",
+    "agent": {
+      "name": "claude",
+      "surface": "chat",
+      "skill": "swe-quizmaster"
+    },
+    "payload": {
+      "depth": "intro",
+      "questions": [
+        {
+          "tag": "predict",
+          "question": "A min-heap holds 1,000 numbers; count the root as level 1. (1) What is the deepest level the 4th-smallest number could sit on? (2) Could the 4th-smallest sit on level 2? On level 3? (3) Pick any item on level 6. At minimum, how many items in the heap must be smaller than it, and why?",
+          "answer": "(1) Level 4. (2) Yes, it can sit on level 2, 3 or 4. (3) At least five, because its five ancestors are all smaller by the heap rule; more items elsewhere may also be smaller.",
+          "correct": true,
+          "node_id": "computer-science/data-structures/heaps",
+          "feedback": "Correct. An item on level k has k-1 ancestors, all smaller, so the 4th-smallest can be no deeper than level 4, and a level-6 item has at least 5 smaller items. Retest of g132-1."
+        },
+        {
+          "tag": "explain",
+          "question": "An emergency room waiting list: over one day 10,000 patients are added and 10,000 times staff take out the most urgent (lowest number). Option A is a sorted array with the most urgent at the end; option B is a min-heap. (1) Roughly how many steps does one add and one take-out cost in each? (2) Roughly how much total work is the day in each, and which is better? (log2 of 10,000 is about 13.)",
+          "answer": "Sorted array: add about n/2 = 5,000 shifts; take-out 10,000 shifts (assumed removal from the front). Heap: add at most 13, about 6.5 on average; take-out 13 at most, about 6.5 on average. Totals 10,000x5,000 + 10,000x10,000 vs 10,000x6.5 x2; heap wins.",
+          "correct": false,
+          "node_id": "computer-science/data-structures/heaps",
+          "feedback": "Right choice, two cost errors. (1) With the most urgent at the end of the sorted array, take-out is 1 step (pop the last item, nothing shifts), so the sorted array's day is about 10,000 x 5,000 = 50 million steps, all from adds. (2) A heap take-out usually costs the full ~log2 n (about 13), not half: the item moved to the root is the last array item, which sits on the bottom level and is usually among the largest values, so it sinks nearly back to the bottom. By contrast a random insert usually stops after a swap or two, since most items live near the bottom, so 13 is the add's worst case, not its typical case. Heap day: at most about 260,000 steps, roughly 200 times less than the sorted array."
+        },
+        {
+          "tag": "predict",
+          "question": "Min-heap stored as [1, 3, 2, 7, 4, 5, 6, 15, 8, 9, 10, 11, 12, 13, 14] (levels: 1 | 3,2 | 7,4,5,6 | last 8). Remove the smallest. (1) Which item moves to the top? (2) Walk it down, naming the two children compared at each step. (3) Which level does it end on, and is that bad luck or the usual case?",
+          "answer": "14 moves to the top; compared with 3 and 2, swaps with 2; compared with 5 and 6, swaps with 5; compared with 11 and 12, swaps with 11. Ends on level 4, which is expected because it came from the bottom level, where the biggest items live.",
+          "correct": true,
+          "node_id": "computer-science/data-structures/heaps",
+          "feedback": "Correct, final array [2, 3, 5, 7, 4, 11, 6, 15, 8, 9, 10, 14, 12, 13]. Applies the Q2 correction on fresh numbers."
+        }
+      ],
+      "gaps": [
+        {
+          "id": "g164-1",
+          "node_id": "computer-science/data-structures/heaps",
+          "text": "Estimated a heap remove-min at about half of log2 n on average. In fact it usually costs nearly the full log2 n: the item moved to the root comes from the bottom level and is usually among the largest, so it sinks almost back to the bottom. (Inserts are the cheap-on-average case.) Fixed on fresh numbers in Q3 the same session; worth one more retest. Also assumed a sorted-array priority queue removes from the front; with the most urgent kept at the end, take-out is 1 step."
+        }
+      ],
+      "notes": "Overdue review of Heaps & Priority Queues (due 2026-11-11). Three questions, one at a time in chat. g132-1 resolved: clean answers on the deepest level of the 4th-smallest and the minimum count of smaller items for a level-6 item. Q2 picked the heap correctly but got the sorted array take-out (setup kept the most urgent at the end) and the heap remove-min average wrong; new gap g164-1. Q3 applied the correction correctly on a 15-item heap."
+    }
   }
 ]
