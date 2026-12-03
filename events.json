@@ -4844,5 +4844,49 @@
       ],
       "notes": "Topic was 16 days overdue (due 2026-11-14). g136-1 resolved: Q1 gave the 25,000x sparse-graph size gap and named sparsity. Q2 (dense airline graph, matrix wins) clean, with refinements on average scan length and bit-vs-ID memory. Q3 (a)/(b) clean on neighbour-listing and full-traversal cost; (c) missed that a new vertex adds a matrix column (forcing a full reallocation) and that two-way edges update the neighbours' lists too. Craig asked mid-quiz what 'layout' meant; the question had not restated that it meant matrix vs lists. He also recalled the 2026-11-28 graph-kinds quiz, which used adjacency matrices but is tracked under graph-kinds."
     }
+  },
+  {
+    "id": 166,
+    "schema": 1,
+    "ts": "2026-12-03T01:32:11.000Z",
+    "date": "2026-12-03",
+    "verb": "quiz_answered",
+    "node_id": "computer-science/data-structures/sets/array-based-sets",
+    "agent": {
+      "name": "claude",
+      "surface": "chat",
+      "skill": "swe-quizmaster"
+    },
+    "payload": {
+      "depth": "intro",
+      "questions": [
+        {
+          "tag": "predict",
+          "question": "An unordered array-based set holds 600 email addresses, with free space at the end. Treat each request separately. How many steps (cell checks, one-cell shifts, writes) for: (a) inserting an address not in the set at the end; (b) inserting an address already in the set, in the 40th cell; (c) inserting an address not in the set so that it ends up in the 201st cell? Show where the steps come from.",
+          "answer": "(a) 601. (b) 41, as comparisons up to the item (n/2 on average) plus 1. (c) 600 comparisons + 400 shifts + 1 write = 1001.",
+          "correct": false,
+          "node_id": "computer-science/data-structures/sets/array-based-sets",
+          "feedback": "(a) and (c) right. (b) is 40: the 40th check finds the match, the set rejects the insert and nothing is written, so there is no +1. n/2 is the average position of an existing value, but here the position was given. Counterexample: re-adding the value in the first of 1,000 cells costs 1 step."
+        },
+        {
+          "tag": "predict",
+          "question": "A set holds 50 product codes, with free space at the end. Insert one at a time at the end: P-900 (not in the set), P-900 again, P-901 (not in the set). (a) Steps for each insert? (b) Total? (c) How many codes afterwards?",
+          "answer": "(a) 51, 51 (51 comparisons, no write), 52. (b) 154. (c) 52.",
+          "correct": true,
+          "node_id": "computer-science/data-structures/sets/array-based-sets",
+          "feedback": "All right. The set grows after the first insert, and the rejected duplicate gets no write."
+        },
+        {
+          "tag": "explain",
+          "question": "800 unique ticket IDs are stored in a plain array (duplicates allowed) and in an array-based set, both unordered. (a) T-77 is in the 10th cell. Fewest steps to count its appearances in each, and why do they differ? (b) Delete T-77 from the set given only the ID, keeping order with no gap. Total steps and where they come from?",
+          "answer": "(a) Plain array 800, since later cells could hold another copy; set 10, since uniqueness allows stopping at the match. (b) 10 comparisons + 1 delete + 790 shifts = 801. Also offered 1591 for removing every copy from the plain array (800 comparisons + 790 shifts + 1 delete).",
+          "correct": true,
+          "node_id": "computer-science/data-structures/sets/array-based-sets",
+          "feedback": "All right. Uniqueness lets a set stop at the first match. Deleting by value pays the search, then the delete, then the left shifts."
+        }
+      ],
+      "gaps": [],
+      "notes": "3 questions: 2 predict, 1 explain; 2 correct. One slip on Q1(b): counted a write for a rejected duplicate insert. Explained, and correct on a fresh case in Q2, so no gap left open. No prior gaps to retest."
+    }
   }
 ]
