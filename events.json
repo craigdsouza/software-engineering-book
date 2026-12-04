@@ -4915,10 +4915,10 @@
         {
           "tag": "predict",
           "question": "A queue holds 5,000 songs in a doubly linked list. You already hold a pointer to the song at position 3,000. (a) You remove that song. Roughly how many steps, and which pointers change? (b) A buggy version updates the next pointer but forgets the previous pointer. What do you see playing forwards, and backwards?",
-          "answer": "(a) Four steps (two reads, two writes): 2999.next = 3001 and 3001.prev = 2999. (b) Forwards skips 3000. Backwards goes from 3001 to 3000's old address, which may have been overwritten; the queue ends there in a crash.",
-          "correct": false,
+          "answer": "(a) Four steps (two reads, two writes): 2999.next = 3001 and 3001.prev = 2999. (b) Forwards skips 3000. Backwards goes from 3001 to 3000's old address, which might have been overwritten by then, ending the walk in a crash.",
+          "correct": true,
           "node_id": "computer-science/data-structures/doubly-linked-lists",
-          "feedback": "(a) and the forward walk are right. Backwards does not necessarily crash. 3001.prev still points at the removed node. If that node's memory is untouched (still referenced, as in a garbage-collected language), its old fields are intact: the removed song 3000 reappears, then its previous pointer leads to 2999 and playback continues to 1, with no error. Only if the memory was freed is the result unpredictable: stale data, wrong data or a crash. A pointer left aimed at a removed node often fails silently."
+          "feedback": "Regraded as correct after Craig pointed out that his failure case was conditional on the address possibly being overwritten, and then stated the other case: if it is intact, the walk shows 3000, then 2999, back to 1. Worth keeping: 3001.prev still points at the removed node. Intact memory means the removed song silently reappears. Freed or reused memory gives an unpredictable result: stale data, wrong data or a crash, not necessarily a crash."
         },
         {
           "tag": "predict",
@@ -4929,14 +4929,8 @@
           "feedback": "All right."
         }
       ],
-      "gaps": [
-        {
-          "id": "g167-1",
-          "node_id": "computer-science/data-structures/doubly-linked-lists",
-          "text": "Assumed that following a stale previous pointer to a removed node ends in a crash. If the node's memory is intact the walk silently shows the removed item and carries on; if freed, the result is unpredictable."
-        }
-      ],
-      "notes": "3 questions: 1 explain, 2 predict; 2 correct. Retested g134-1 first: g134-1 resolved (only the new front node's null previous pointer was unstated). New gap g167-1."
+      "gaps": [],
+      "notes": "3 questions: 1 explain, 2 predict; 3 correct. g134-1 resolved (only the new front node's null previous pointer was unstated). Q2 was first graded a miss; regraded the same day on Craig's pushback, and its gap g167-1 removed."
     }
   }
 ]
