@@ -4888,5 +4888,53 @@
       "gaps": [],
       "notes": "3 questions: 2 predict, 1 explain; 2 correct. One slip on Q1(b): counted a write for a rejected duplicate insert. Explained, and correct on a fresh case in Q2, so no gap left open. No prior gaps to retest."
     }
+  },
+  {
+    "id": 167,
+    "ts": "2026-12-04T02:21:35.000Z",
+    "date": "2026-12-04",
+    "type": "quiz_answered",
+    "agent": {
+      "name": "claude",
+      "surface": "cowork",
+      "skill": "swe-quizmaster"
+    },
+    "payload": {
+      "depth": "intro",
+      "questions": [
+        {
+          "tag": "explain",
+          "question": "A music app keeps a play queue as a doubly linked list A ⇄ B ⇄ C ⇄ D with head and tail pointers. (a) You add a new song X to the front. List every pointer that gets set or changed. (b) Starting again from the original four songs, you remove D from the end. List every pointer that changes.",
+          "answer": "(a) Head moves from A to X; X.next = A; A.prev = X. (b) Tail moves from D to C; C's next pointer to D is removed.",
+          "correct": true,
+          "node_id": "computer-science/data-structures/doubly-linked-lists",
+          "feedback": "Right on every changed link, including head, tail and the back-link. One detail to add: the new node's own previous pointer must be set to null, because it is now first."
+        },
+        {
+          "tag": "predict",
+          "question": "A queue holds 5,000 songs in a doubly linked list. You already hold a pointer to the song at position 3,000. (a) You remove that song. Roughly how many steps, and which pointers change? (b) A buggy version updates the next pointer but forgets the previous pointer. What do you see playing forwards, and backwards?",
+          "answer": "(a) Four steps (two reads, two writes): 2999.next = 3001 and 3001.prev = 2999. (b) Forwards skips 3000. Backwards goes from 3001 to 3000's old address, which may have been overwritten; the queue ends there in a crash.",
+          "correct": false,
+          "node_id": "computer-science/data-structures/doubly-linked-lists",
+          "feedback": "(a) and the forward walk are right. Backwards does not necessarily crash. 3001.prev still points at the removed node. If that node's memory is untouched (still referenced, as in a garbage-collected language), its old fields are intact: the removed song 3000 reappears, then its previous pointer leads to 2999 and playback continues to 1, with no error. Only if the memory was freed is the result unpredictable: stale data, wrong data or a crash. A pointer left aimed at a removed node often fails silently."
+        },
+        {
+          "tag": "predict",
+          "question": "A browser tab keeps its page history as a list; visiting adds a page at the end, going back removes the last page; head and tail pointers exist. (a) What does each action cost with a singly vs a doubly linked list? (b) The history holds exactly one page and you remove it. What must happen to head and tail?",
+          "answer": "(a) SLL: visit is cheap; back needs a walk from the head to the second-last page. DLL: visit is three writes (old last next, new node previous, tail); back is cheap through the previous pointer. (b) Both head and tail become null.",
+          "correct": true,
+          "node_id": "computer-science/data-structures/doubly-linked-lists",
+          "feedback": "All right."
+        }
+      ],
+      "gaps": [
+        {
+          "id": "g167-1",
+          "node_id": "computer-science/data-structures/doubly-linked-lists",
+          "text": "Assumed that following a stale previous pointer to a removed node ends in a crash. If the node's memory is intact the walk silently shows the removed item and carries on; if freed, the result is unpredictable."
+        }
+      ],
+      "notes": "3 questions: 1 explain, 2 predict; 2 correct. Retested g134-1 first: g134-1 resolved (only the new front node's null previous pointer was unstated). New gap g167-1."
+    }
   }
 ]
