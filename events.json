@@ -4891,9 +4891,11 @@
   },
   {
     "id": 167,
+    "schema": 1,
     "ts": "2026-12-04T02:21:35.000Z",
     "date": "2026-12-04",
-    "type": "quiz_answered",
+    "verb": "quiz_answered",
+    "node_id": "computer-science/data-structures/doubly-linked-lists",
     "agent": {
       "name": "claude",
       "surface": "cowork",
