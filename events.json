@@ -4990,5 +4990,55 @@
       ],
       "notes": "Revision of overdue graph sub-topics. g163-1 resolved (Q1). g163-2 still standing at the retest (Q2), logged again; the follow-up probe was correct. g165-1 and g165-2 resolved (matrix gains row and column; two-way edges stored in both lists)."
     }
+  },
+  {
+    "id": 169,
+    "ts": "2026-12-06T17:10:39.000Z",
+    "date": "2026-12-06",
+    "schema": 1,
+    "verb": "quiz_answered",
+    "node_id": "computer-science/data-structures/trees/b-trees",
+    "agent": {
+      "name": "claude",
+      "surface": "chat",
+      "skill": "swe-quizmaster"
+    },
+    "payload": {
+      "depth": "intermediate",
+      "questions": [
+        {
+          "tag": "predict",
+          "question": "Each B-tree node holds at most 4 keys (5 keys = overflow, split). Root is [50]. Its left child is the leaf [5, 15, 25, 35]. You insert 20. Which key moves up? What are the two leaves afterward? What does the root look like?",
+          "answer": "20 moves up as the middle key; leaves [5,15] and [25,35]; root [20,50].",
+          "correct": true,
+          "node_id": "computer-science/data-structures/trees/b-trees",
+          "feedback": "Correct. The inserted key counts: [5,15,20,25,35] has 5 keys and one exact middle, 20. This resolves g152-1."
+        },
+        {
+          "tag": "explain",
+          "question": "Max 4 keys per node. Root [100]; its left child A is [20,40,60,80] (full); under A the leaf between 40 and 60 is [41,45,50,55] (full). You insert 52 into that leaf. How many splits happen? What does the root look like afterward? Did the tree get taller, and why or why not? What would have to be true for it to grow taller?",
+          "answer": "Two splits: leaf into [41,45] and [52,55] with 50 up into A; A overflows and splits into [20,40] and [60,80] with 50 up into the root; root [50,100]. Height unchanged because the root did not overflow; it grows only when the root itself reaches 5 keys.",
+          "correct": true,
+          "node_id": "computer-science/data-structures/trees/b-trees",
+          "feedback": "Correct, including the cascade and the root-only rule for growing taller. Small wording point: A is an inner node, not a leaf; leaves are only the bottom level. This resolves g152-2."
+        },
+        {
+          "tag": "explain",
+          "question": "A disk block is 4,096 bytes. Each key takes 8 bytes and each child address 8 bytes; a node with n keys has n+1 child addresses. What is the most keys one node can hold in one block, and what is the fan-out? Now say nodes were only 1,024 bytes but the disk still reads a full 4,096-byte block each time: what is wasted, and what happens to the number of levels?",
+          "answer": "255 keys, fan-out 256 (correct). Said reads are wasted because the block is not full and levels increase, but the reason given (addresses vs node values, 'end address pointing to a child') was muddled, and no fan-out or level numbers were given.",
+          "correct": false,
+          "node_id": "computer-science/data-structures/trees/b-trees",
+          "feedback": "Numbers and direction were right, the mechanism was not. 8n + 8(n+1) <= 4,096 gives n = 255 keys and 256 children. A 1,024-byte node fits 16n + 8 <= 1,024, so n = 63 keys and fan-out 64. The disk still reads all 4,096 bytes, so 3,072 of them (three quarters) are wasted on every read. Because each node has fewer keys, fan-out drops from 256 to 64, so each level narrows the search less. For 1,000,000,000 keys: 256^4 is about 4.3 billion, so 4 levels; 64^5 is about 1.07 billion, so 5 levels. That is 5 reads instead of 4 (about 50 ms instead of 40 ms at 10 ms per read). Levels increase because fan-out falls, not because of how addresses are laid out."
+        }
+      ],
+      "gaps": [
+        {
+          "id": "g169-1",
+          "node_id": "computer-science/data-structures/trees/b-trees",
+          "text": "Could not explain why a node smaller than the disk block makes the tree taller. Said reads are wasted and levels rise, but gave a muddled reason about addresses and child pointers and no numbers. The mechanism: a smaller node holds fewer keys, so fan-out falls (1,024-byte node: 63 keys, fan-out 64, versus 255 and 256 for a 4,096-byte node). Lower fan-out means more levels (5 versus 4 for 1,000,000,000 keys), and each extra level is another full-block disk read."
+        }
+      ],
+      "notes": "B-Trees, overdue since 2026-11-23, 3 questions (1 predict, 2 explain) on a phone. g152-1 resolved (Q1: inserted key counted, middle key 20 moved up). g152-2 resolved (Q2: cascade through a full non-root parent, height grows only when the root overflows). Q3 missed on the mechanism: node size below the block size lowers fan-out, which adds levels."
+    }
   }
 ]
