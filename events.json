@@ -5040,5 +5040,57 @@
       ],
       "notes": "B-Trees, overdue since 2026-11-23, 3 questions (1 predict, 2 explain) on a phone. g152-1 resolved (Q1: inserted key counted, middle key 20 moved up). g152-2 resolved (Q2: cascade through a full non-root parent, height grows only when the root overflows). Q3 missed on the mechanism: node size below the block size lowers fan-out, which adds levels."
     }
+  },
+  {
+    "id": 170,
+    "ts": "2026-12-07T17:20:25.000Z",
+    "date": "2026-12-07",
+    "schema": 1,
+    "verb": "quiz_answered",
+    "node_id": "computer-science/data-structures/graphs",
+    "agent": {
+      "name": "claude",
+      "surface": "chat",
+      "skill": "swe-quizmaster"
+    },
+    "payload": {
+      "depth": "intro",
+      "questions": [
+        {
+          "tag": "predict",
+          "question": "A game map is stored as an adjacency matrix. Each cell holds the number of minutes to walk one direct path. Cave→Bridge is 7 minutes. Bridge→Tower is 5 minutes. The Cave→Tower cell holds infinity, meaning no direct path. A player asks for the fastest trip from Cave to Tower. (a) Should the game write 12 into the Cave→Tower cell to save the answer? Why or why not? (b) What should it do to find the trip time?",
+          "answer": "(a) No: the saved 12 goes stale if either leg changes, and it falsely suggests a direct Cave→Tower path. (b) Look at Cave's direct paths, follow them one step, add the legs (7 + 5 = 12). Wording slip: said to check whether a neighbour leads to Bridge instead of Tower; did not mention comparing several routes.",
+          "correct": true,
+          "node_id": "computer-science/data-structures/graphs/graph-kinds",
+          "feedback": "Correct. A cell records only the direct edge, so a computed total does not belong in it: it goes stale and falsely implies a direct path. Route costs are calculated by a search that adds legs. With several routes, compute every total and keep the smallest; longer chains need a proper shortest-path search. This resolves g168-1."
+        },
+        {
+          "tag": "explain",
+          "question": "A graph has 6 people. Their friendships are A-B, B-C, C-A, D-E. Nobody is friends with F. (a) How many vertices and how many edges? (b) Is it connected? How many separate pieces (components)? (c) Is it a tree? Give one reason.",
+          "answer": "(a) 6 vertices, 4 edges, correct. (b) Said not connected, correct, but said 2 components (F alone, the rest as one piece), missing that D-E is cut off from A-B-C. (c) Not a tree: has a cycle A-B-C and is not fully reachable, correct.",
+          "correct": false,
+          "node_id": "computer-science/data-structures/graphs",
+          "feedback": "Part (b) was wrong: there are 3 components, {A,B,C}, {D,E} and {F}. No edge links D-E to A-B-C, so you cannot walk from A to D. A component is a group where every vertex can reach every other in it and nothing outside it. Parts (a) and (c) were right. Craig called the missed piece a slip of mind, and the re-check confirmed it."
+        },
+        {
+          "tag": "predict",
+          "question": "Seven towns: P, Q, R, S, T, U, V. Roads: P-Q, Q-R, S-T, T-U, U-S. V has no roads. How many components, and which towns are in each?",
+          "answer": "3 components: {P,Q,R}, {S,T,U}, {V}. Correct.",
+          "correct": true,
+          "node_id": "computer-science/data-structures/graphs",
+          "feedback": "Correct. Counted the separate pieces properly, including the lone town V."
+        },
+        {
+          "tag": "predict",
+          "question": "A social app has 10,000 users. Each user follows about 50 others. The app mostly asks 'who does user X follow?' for one user at a time. (a) Roughly how many cells would an adjacency matrix need, and how many entries would adjacency lists need? (b) Which layout fits, and what does it cost you?",
+          "answer": "(a) 10,000 x 10,000 = 100 million cells; 10,000 x 50 = 500,000 list entries. (b) Lists fit: much less memory, and listing X's follows reads about 50 entries. Did not name the downside of lists.",
+          "correct": true,
+          "node_id": "computer-science/data-structures/graphs/representations",
+          "feedback": "Correct. 10^8 cells against 5 x 10^5 entries is a gap of about 200 times, and listing one user's follows reads about 50 entries instead of a 10,000-cell matrix row. The cost of choosing lists is the slower 'does X follow Y?' check, up to about 50 steps against 1 step in the matrix, and 'who follows X?' needs a scan of every list."
+        }
+      ],
+      "gaps": [],
+      "notes": "Graphs, overdue since 2026-11-06, 4 questions (3 predict, 1 explain) on a phone, including one extra component re-check. g168-1 resolved (Q1: a computed route cost does not belong in a direct-edge cell). Q2 missed: counted 2 components instead of 3 and merged D-E into A-B-C. Craig called it a slip; the re-check was clean, so it is logged as a miss with no gap. Q3 clean: matrix 10^8 cells vs lists 5 x 10^5 entries."
+    }
   }
 ]
