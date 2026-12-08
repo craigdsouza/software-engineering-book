@@ -5092,5 +5092,49 @@
       "gaps": [],
       "notes": "Graphs, overdue since 2026-11-06, 4 questions (3 predict, 1 explain) on a phone, including one extra component re-check. g168-1 resolved (Q1: a computed route cost does not belong in a direct-edge cell). Q2 missed: counted 2 components instead of 3 and merged D-E into A-B-C. Craig called it a slip; the re-check was clean, so it is logged as a miss with no gap. Q3 clean: matrix 10^8 cells vs lists 5 x 10^5 entries."
     }
+  },
+  {
+    "id": 171,
+    "ts": "2026-12-08T17:26:04.000Z",
+    "date": "2026-12-08",
+    "schema": 1,
+    "verb": "quiz_answered",
+    "node_id": "computer-science/data-structures/trees/balanced-trees",
+    "agent": {
+      "name": "claude",
+      "surface": "chat",
+      "skill": "swe-quizmaster"
+    },
+    "payload": {
+      "depth": "intro",
+      "questions": [
+        {
+          "tag": "predict",
+          "question": "You insert 50, 30, 70, 20, 10 into an empty AVL tree, in that order. After which insert does the tree first break the AVL rule? Which numbers break the rule, and what did you compare? Which one do you repair, and what does the tree look like afterwards?",
+          "answer": "Breaks on inserting 10. Compared the depth of the root's two sides (said 4 and 2, counting the root; difference 2). Rotated at 30: 20 takes its place with 10 left and 30 right. Did not name 30 as also breaking the rule.",
+          "correct": true,
+          "node_id": "computer-science/data-structures/trees/balanced-trees",
+          "feedback": "Correct. Both 50 (side heights 3 and 1) and 30 (side heights 2 and 0) break the rule. Repair the lowest broken one, 30; that one rotation also fixes 50. A side's height counts only what is below the number being checked."
+        },
+        {
+          "tag": "predict",
+          "question": "You insert 40, 20, 60, 50, 55 into an empty AVL tree. Where does it break? Name every number that breaks the rule. Does the repair need one rotation or two, and why? What are the final positions of 50, 55 and 60?",
+          "answer": "Breaks on adding 55, at both 40 and 60. Two rotations because the path is bent: 55 first takes 50's place, then 60's. Final: 55 with 50 on its left and 60 on its right.",
+          "correct": true,
+          "node_id": "computer-science/data-structures/trees/balanced-trees",
+          "feedback": "Correct on every part. Final tree: 40 on top, 20 left, 55 right with children 50 and 60."
+        },
+        {
+          "tag": "explain",
+          "question": "An app stores 1,000,000 usernames inserted in alphabetical order. Roughly how many steps could one lookup take in a plain binary search tree? Roughly how many in an AVL tree? What extra work does the AVL tree do to earn that difference?",
+          "answer": "Plain BST becomes a linked list, so up to 1,000,000 steps. AVL at most 20 because each step halves the search space. It pays by balancing on every insertion.",
+          "correct": true,
+          "node_id": "computer-science/data-structures/trees/balanced-trees",
+          "feedback": "Correct in substance. A perfectly filled tree of 1,000,000 items is 20 levels deep; an AVL tree can be somewhat lopsided, with at most 28 levels for that many items (about 1.44 x log2 n). After each insert it checks heights back up the path to the top and rotates only when a check fails."
+        }
+      ],
+      "gaps": [],
+      "notes": "Three questions on the most overdue data structures topic (balanced trees, due 2026-11-27). All correct. No open gaps to retest. Minor points, not logged as gaps: did not name the lower broken number in Q1 (did in Q2); gave 20 as the AVL maximum, but the height limit had not been taught. Short written answers on a phone."
+    }
   }
 ]
